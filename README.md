@@ -45,7 +45,7 @@ The simulated network consists of:
 
 ### Complete Network Topology
 
-![Complete Network Topology](./full-topology.png)
+![Complete Network Topology](./Screenshots/full-topology.png)
 
 ## 4. IP Addressing and VLSM Plan
 
@@ -78,7 +78,7 @@ The `192.168.10.0/24` network was divided according to the requirements of each 
 
 The complete addressing plan is also available in the CSV file:
 
-[View IP Addressing Plan (CSV)](./ip-addressing-plan.csv)
+[View IP Addressing Plan (CSV)](./docs/ip-addressing-plan.csv)
 
 ## 5. VLAN Configuration
 
@@ -105,11 +105,11 @@ VLANs provide logical network separation, while trunking allows multiple VLANs t
 
 ### VLAN Verification
 
-![VLAN Configuration](./vlan-brief.png)
+![VLAN Configuration](./Screenshots/vlan-brief.png)
 
 ### Trunk Configuration Verification
 
-![Trunk Status](./trunk-status.png)
+![Trunk Status](./Screenshots/trunk-status.png)
 
 ## 6. Inter-VLAN Routing
 
@@ -167,29 +167,29 @@ The following screenshots demonstrate the router interface status, OSPF neighbor
 
 **Interface Status**
 
-![R1 Interface Status](./r1-interfaces.png)
+![R1 Interface Status](<./Screenshots/Router-1(HQ)/r1-interfaces.png>)
 
 **OSPF Neighbor Verification**
 
-![R1 OSPF Neighbor](./r1-ospf-neighbor.png)
+![R1 OSPF Neighbor](<./Screenshots/Router-1(HQ)/r1-ospf-neighbor.png>)
 
 **Routing Table**
 
-![R1 Routing Table](./r1-routing-table.png)
+![R1 Routing Table](<./Screenshots/Router-1(HQ)/r1-routing-table.png>)
 
 ### R2 – Branch Office Router
 
 **Interface Status**
 
-![R2 Interface Status](./r2-interfaces.png)
+![R2 Interface Status](<./Screenshots/Router-2(Branch)/r2-interfaces.png>)
 
 **OSPF Neighbor Verification**
 
-![R2 OSPF Neighbor](./r2-ospf-neighbor.png)
+![R2 OSPF Neighbor](<./Screenshots/Router-2(Branch)/r2-ospf-neighbor.png>)
 
 **Routing Table**
 
-![R2 Routing Table](./r2-routing-table.png)
+![R2 Routing Table](<./Screenshots/Router-2(Branch)/r2-routing-table.png>)
 
 ## 9. Connectivity Testing
 
@@ -206,7 +206,7 @@ The OSPF neighbor relationship was also checked to confirm that both routers suc
 
 ### Branch-to-HQ Connectivity Test
 
-![Branch to HQ Ping](./branch-to-hq-ping.png)
+![Branch to HQ Ping](./Screenshots/branch-to-hq-ping.png)
 
 ### Verification Commands
 
@@ -252,20 +252,25 @@ multi-site-network-design/
 │
 ├── Multi_Site_Network_Design.pkt
 ├── README.md
-├── ip-addressing-plan.csv
 │
-├── full-topology.png
-├── vlan-brief.png
-├── trunk-status.png
-├── branch-to-hq-ping.png
+├── docs/
+│   └── ip-addressing-plan.csv
 │
-├── r1-interfaces.png
-├── r1-ospf-neighbor.png
-├── r1-routing-table.png
-│
-├── r2-interfaces.png
-├── r2-ospf-neighbor.png
-└── r2-routing-table.png
+└── Screenshots/
+    ├── full-topology.png
+    ├── vlan-brief.png
+    ├── trunk-status.png
+    ├── branch-to-hq-ping.png
+    │
+    ├── Router-1(HQ)/
+    │   ├── r1-interfaces.png
+    │   ├── r1-ospf-neighbor.png
+    │   └── r1-routing-table.png
+    │
+    └── Router-2(Branch)/
+        ├── r2-interfaces.png
+        ├── r2-ospf-neighbor.png
+        └── r2-routing-table.png
 ```
 
 ## Conclusion
