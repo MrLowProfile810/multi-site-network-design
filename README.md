@@ -23,7 +23,7 @@ A simulated enterprise network connecting a Headquarters (HQ) and a Branch Offic
 
 ## 2. Network Topology
 
-The simulated network consists of two locations:
+The simulated network consists of two locations.
 
 **Headquarters (HQ)**
 - R1 – Headquarters Router
@@ -42,7 +42,7 @@ The two routers are connected through the WAN network `192.168.10.144/30`.
 
 ### Complete Network Topology
 
-![Full Network Topology](./screenshots/full-topology.png)
+![Full Network Topology](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/full-topology.png)
 
 ---
 
@@ -89,7 +89,7 @@ Larger subnets were allocated first to ensure efficient IP address utilization.
 
 The complete addressing plan is available here:
 
-[View IP Addressing Plan (CSV)](./docs/ip-addressing-plan.csv)
+[View IP Addressing Plan (CSV)](ip-addressing-plan.csv)
 
 ---
 
@@ -109,11 +109,11 @@ The two Branch PCs remain in the default VLAN 1 in this lab.
 
 ### VLAN Verification
 
-![VLAN Configuration](./screenshots/vlan-brief.png)
+![VLAN Configuration](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/vlan-brief.png)
 
 ### Trunk Configuration
 
-![Trunk Configuration](./screenshots/trunk-status.png)
+![Trunk Configuration](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/trunk-status.png)
 
 ---
 
@@ -146,11 +146,11 @@ The Branch LAN gateway was configured on R2 Gi0/0 using `192.168.10.97/27`.
 
 ### R1 – Interface Status
 
-![R1 Interface Status](<./screenshots/Router-1(HQ)/r1-interfaces.png>)
+![R1 Interface Status](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r1-interfaces.png)
 
 ### R2 – Interface Status
 
-![R2 Interface Status](<./screenshots/Router-2(Branch)/r2-interfaces.png>)
+![R2 Interface Status](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r2-interfaces.png)
 
 ---
 
@@ -184,19 +184,19 @@ The WAN subnet is included in both routers' OSPF configurations so that their WA
 
 ### R1 – OSPF Neighbor Verification
 
-![R1 OSPF Neighbor](<./screenshots/Router-1(HQ)/r1-ospf-neighbor.png>)
+![R1 OSPF Neighbor](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r1-ospf-neighbor.png)
 
 ### R1 – Routing Table
 
-![R1 Routing Table](<./screenshots/Router-1(HQ)/r1-routing-table.png>)
+![R1 Routing Table](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r1-routing-table.png)
 
 ### R2 – OSPF Neighbor Verification
 
-![R2 OSPF Neighbor](<./screenshots/Router-2(Branch)/r2-ospf-neighbor.png>)
+![R2 OSPF Neighbor](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r2-ospf-neighbor.png)
 
 ### R2 – Routing Table
 
-![R2 Routing Table](<./screenshots/Router-2(Branch)/r2-routing-table.png>)
+![R2 Routing Table](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r2-routing-table.png)
 
 In the routing table:
 
@@ -237,7 +237,7 @@ Connectivity was tested between devices within the same network, across differen
 
 The following screenshot demonstrates connectivity testing from the Branch network to the Headquarters network.
 
-![Branch to HQ Ping Tests](./screenshots/branch-to-hq-ping.png)
+![Branch to HQ Ping Tests](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/branch-to-hq-ping.png)
 
 ---
 
@@ -286,4 +286,26 @@ This project is a learning simulation created using Cisco Packet Tracer. It is n
 ```text
 multi-site-network-design/
 │
-├── Multi_Site_Network
+├── Multi_Site_Network_Design.pkt
+├── README.md
+├── ip-addressing-plan.csv
+│
+├── branch-to-hq-ping.png
+├── full-topology.png
+├── vlan-brief.png
+├── trunk-status.png
+│
+├── r1-interfaces.png
+├── r1-ospf-neighbor.png
+├── r1-routing-table.png
+│
+├── r2-interfaces.png
+├── r2-ospf-neighbor.png
+└── r2-routing-table.png
+```
+
+The `.pkt` file can be opened using Cisco Packet Tracer to explore the network topology and device configurations.
+
+---
+
+**Project completed using Cisco Packet Tracer.**
