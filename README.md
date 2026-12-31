@@ -1,83 +1,65 @@
-# Multi-Site Network Design and Configuration
+# Multi-Site Network Design Using Cisco Packet Tracer
 
-A simulated enterprise network connecting a Headquarters (HQ) and a Branch Office using Cisco Packet Tracer. This project demonstrates practical networking concepts including VLSM subnetting, VLAN segmentation, IEEE 802.1Q trunking, router-on-a-stick inter-VLAN routing, and dynamic routing using OSPF.
+A practical computer networking project demonstrating the design, configuration, and verification of a small multi-site enterprise network using Cisco Packet Tracer.
 
-**Tools:** Cisco Packet Tracer, Cisco IOS CLI  
-**Routing Protocol:** OSPFv2 (Single Area 0)  
-**Address Block:** `192.168.10.0/24`  
-**Project Type:** Networking Lab / Simulation
+The project connects a Head Office (HQ) and a Branch Office through routers, switches, and end devices. It implements VLSM subnetting, VLAN segmentation, trunking, inter-VLAN routing, and dynamic routing using OSPF.
 
----
+## 1. Project Overview
 
-## 1. Project Objectives
+The objective of this project is to simulate a small organization's network infrastructure consisting of two locations:
 
-- Divide an IPv4 `/24` network into different-sized subnets using VLSM.
-- Segment the Headquarters LAN into Sales, IT, and Guest VLANs.
-- Configure switch access ports and IEEE 802.1Q trunking.
-- Implement router-on-a-stick for inter-VLAN routing.
-- Connect the HQ and Branch routers through a WAN link.
-- Configure single-area OSPF for dynamic route exchange.
-- Verify connectivity and document the network configuration.
+- **Head Office (HQ):** Contains separate Sales, IT, and Guest networks.
+- **Branch Office:** Contains a separate LAN for branch users.
+- **WAN Connection:** Connects both locations through two routers.
 
----
+The network uses a single `192.168.10.0/24` address block, which is divided into smaller subnets using Variable Length Subnet Masking (VLSM).
 
-## 2. Network Topology
+## 2. Technologies and Concepts Used
 
-The simulated network consists of two locations.
+- Cisco Packet Tracer
+- IPv4 Addressing and Subnetting
+- Variable Length Subnet Masking (VLSM)
+- Virtual LANs (VLANs)
+- Access Ports and Trunk Ports
+- Inter-VLAN Routing (Router-on-a-Stick)
+- Open Shortest Path First (OSPF)
+- Static IP Configuration
+- Network Connectivity Testing
+- Cisco IOS CLI
 
-**Headquarters (HQ)**
-- R1 – Headquarters Router
-- SW1 – Headquarters Switch
-- PC-Sales – VLAN 10
-- PC-IT – VLAN 20
-- PC-Guest – VLAN 30
+## 3. Network Topology
 
-**Branch Office**
-- R2 – Branch Router
-- SW2 – Branch Switch
-- PC-B1
-- PC-B2
+The simulated network consists of:
 
-The two routers are connected through the WAN network `192.168.10.144/30`.
+| Device | Role |
+|---|---|
+| R1 | Head Office Router |
+| R2 | Branch Office Router |
+| SW1 | Head Office Switch |
+| SW2 | Branch Office Switch |
+| PC-Sales | Sales Department |
+| PC-IT | IT Department |
+| PC-Guest | Guest Network |
+| PC-B1 | Branch User 1 |
+| PC-B2 | Branch User 2 |
 
 ### Complete Network Topology
 
-![Full Network Topology](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/full-topology.png)
+![Complete Network Topology](./full-topology.png)
 
----
+## 4. IP Addressing and VLSM Plan
 
-## 3. Device and Interface Connections
+The `192.168.10.0/24` network was divided according to the requirements of each network segment.
 
-| Device Interface | Connected Device | Purpose |
-|---|---|---|
-| SW1 Fa0/1 | PC-Sales Fa0 | VLAN 10 Access Port |
-| SW1 Fa0/2 | PC-IT Fa0 | VLAN 20 Access Port |
-| SW1 Fa0/3 | PC-Guest Fa0 | VLAN 30 Access Port |
-| SW1 Gi0/1 | R1 Gi0/0 | 802.1Q Trunk |
-| R1 Gi0/1 | R2 Gi0/1 | WAN Connection |
-| R2 Gi0/0 | SW2 Gi0/1 | Branch LAN |
-| SW2 Fa0/1 | PC-B1 Fa0 | Branch Access Port |
-| SW2 Fa0/2 | PC-B2 Fa0 | Branch Access Port |
-
----
-
-## 4. VLSM Subnetting and IP Addressing
-
-The original network `192.168.10.0/24` was divided into smaller subnets using Variable Length Subnet Masking (VLSM), based on the host requirements of each network segment.
-
-Larger subnets were allocated first to ensure efficient IP address utilization.
-
-### Subnet Allocation Table
-
-| Network | Required Hosts | Network Address | Prefix | Subnet Mask |
+| Network | VLAN | Network Address | Subnet Mask | Default Gateway |
 |---|---:|---|---|---|
-| Sales | 50 | 192.168.10.0 | /26 | 255.255.255.192 |
-| IT | 25 | 192.168.10.64 | /27 | 255.255.255.224 |
-| Branch LAN | 20 | 192.168.10.96 | /27 | 255.255.255.224 |
-| Guest | 10 | 192.168.10.128 | /28 | 255.255.255.240 |
-| WAN | 2 | 192.168.10.144 | /30 | 255.255.255.252 |
+| Sales | 10 | 192.168.10.0/26 | 255.255.255.192 | 192.168.10.1 |
+| IT | 20 | 192.168.10.64/27 | 255.255.255.224 | 192.168.10.65 |
+| Branch LAN | 1 | 192.168.10.96/27 | 255.255.255.224 | 192.168.10.97 |
+| Guest | 30 | 192.168.10.128/28 | 255.255.255.240 | 192.168.10.129 |
+| WAN Link | — | 192.168.10.144/30 | 255.255.255.252 | — |
 
-### End-Device IP Configuration
+### End Device IP Configuration
 
 | Device | IP Address | Subnet Mask | Default Gateway |
 |---|---|---|---|
@@ -87,84 +69,81 @@ Larger subnets were allocated first to ensure efficient IP address utilization.
 | PC-B1 | 192.168.10.98 | 255.255.255.224 | 192.168.10.97 |
 | PC-B2 | 192.168.10.99 | 255.255.255.224 | 192.168.10.97 |
 
-The complete addressing plan is available here:
-
-[View IP Addressing Plan (CSV)](ip-addressing-plan.csv)
-
----
-
-## 5. VLAN Configuration and Switching
-
-Three VLANs were created on SW1 to logically separate the Headquarters departments.
-
-| VLAN ID | VLAN Name | Assigned Port | Connected Device |
-|---|---|---|---|
-| 10 | Sales | Fa0/1 | PC-Sales |
-| 20 | IT | Fa0/2 | PC-IT |
-| 30 | Guest | Fa0/3 | PC-Guest |
-
-The end-device ports were configured as access ports. SW1 Gi0/1 was configured as an IEEE 802.1Q trunk to R1 Gi0/0, carrying traffic from VLANs 10, 20, and 30.
-
-The two Branch PCs remain in the default VLAN 1 in this lab.
-
-### VLAN Verification
-
-![VLAN Configuration](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/vlan-brief.png)
-
-### Trunk Configuration
-
-![Trunk Configuration](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/trunk-status.png)
-
----
-
-## 6. Inter-VLAN Routing – Router-on-a-Stick
-
-Inter-VLAN routing was implemented on R1 using the Router-on-a-Stick technique.
-
-The physical interface Gi0/0 uses three logical subinterfaces, each associated with a specific VLAN using IEEE 802.1Q encapsulation.
-
-| Subinterface | VLAN ID | Gateway IP Address |
-|---|---:|---|
-| Gi0/0.10 | 10 | 192.168.10.1 |
-| Gi0/0.20 | 20 | 192.168.10.65 |
-| Gi0/0.30 | 30 | 192.168.10.129 |
-
-This configuration allows devices in different VLANs to communicate through R1.
-
----
-
-## 7. Router Interface Configuration
-
-A point-to-point WAN connection was established between R1 and R2 using the `192.168.10.144/30` subnet.
+### WAN Interface Addressing
 
 | Router | Interface | IP Address |
 |---|---|---|
-| R1 | Gi0/1 | 192.168.10.145 |
-| R2 | Gi0/1 | 192.168.10.146 |
+| R1 (HQ) | GigabitEthernet 0/1 | 192.168.10.145 |
+| R2 (Branch) | GigabitEthernet 0/1 | 192.168.10.146 |
 
-The Branch LAN gateway was configured on R2 Gi0/0 using `192.168.10.97/27`.
+The complete addressing plan is also available in the CSV file:
 
-### R1 – Interface Status
+[View IP Addressing Plan (CSV)](./ip-addressing-plan.csv)
 
-![R1 Interface Status](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r1-interfaces.png)
+## 5. VLAN Configuration
 
-### R2 – Interface Status
+VLANs were implemented at the Head Office to logically separate different departments and network users.
 
-![R2 Interface Status](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r2-interfaces.png)
+| VLAN ID | VLAN Name | Assigned Device |
+|---:|---|---|
+| 10 | Sales | PC-Sales |
+| 20 | IT | PC-IT |
+| 30 | Guest | PC-Guest |
 
----
+### Switch Port Assignment
 
-## 8. Dynamic Routing – OSPF
+| Switch Port | Connected Device | Configuration |
+|---|---|---|
+| SW1 Fa0/1 | PC-Sales | Access VLAN 10 |
+| SW1 Fa0/2 | PC-IT | Access VLAN 20 |
+| SW1 Fa0/3 | PC-Guest | Access VLAN 30 |
+| SW1 Gi0/1 | R1 Gi0/0 | Trunk |
+| SW2 Fa0/1 | PC-B1 | Access VLAN 1 |
+| SW2 Fa0/2 | PC-B2 | Access VLAN 1 |
 
-Open Shortest Path First (OSPF) was configured to enable dynamic route exchange between the Headquarters and Branch routers.
+VLANs provide logical network separation, while trunking allows multiple VLANs to communicate with the router over a single physical connection.
 
-Both routers participate in OSPF Area 0.
+### VLAN Verification
 
-The OSPF process ID used in this lab is `1`. The process ID is locally significant and does not need to match on both routers.
+![VLAN Configuration](./vlan-brief.png)
 
-### R1 OSPF Configuration
+### Trunk Configuration Verification
 
-```text
+![Trunk Status](./trunk-status.png)
+
+## 6. Inter-VLAN Routing
+
+Router-on-a-Stick was configured on R1 to enable communication between the different VLANs at the Head Office.
+
+The physical interface `GigabitEthernet 0/0` was divided into logical subinterfaces:
+
+- `GigabitEthernet 0/0.10` – VLAN 10 (Sales)
+- `GigabitEthernet 0/0.20` – VLAN 20 (IT)
+- `GigabitEthernet 0/0.30` – VLAN 30 (Guest)
+
+Each subinterface was assigned its respective default gateway IP address and configured using 802.1Q encapsulation.
+
+This allows the router to route traffic between the different VLANs.
+
+## 7. OSPF Dynamic Routing
+
+Open Shortest Path First (OSPF) was configured to establish dynamic routing between the Head Office and Branch Office.
+
+**Configuration details:**
+
+- Routing Protocol: OSPFv2
+- Process ID: 1
+- Area: 0 (Backbone Area)
+- Router R1: Head Office
+- Router R2: Branch Office
+
+The routers exchange routing information through the WAN connection and learn routes to the networks available at the opposite location.
+
+### OSPF Network Configuration
+
+**R1 – Head Office**
+
+```cisco
 router ospf 1
  network 192.168.10.0 0.0.0.63 area 0
  network 192.168.10.64 0.0.0.31 area 0
@@ -172,114 +151,99 @@ router ospf 1
  network 192.168.10.144 0.0.0.3 area 0
 ```
 
-### R2 OSPF Configuration
+**R2 – Branch Office**
 
-```text
+```cisco
 router ospf 1
  network 192.168.10.96 0.0.0.31 area 0
  network 192.168.10.144 0.0.0.3 area 0
 ```
 
-The WAN subnet is included in both routers' OSPF configurations so that their WAN interfaces participate in OSPF and establish a neighbor adjacency.
+## 8. Router Configuration and Verification
 
-### R1 – OSPF Neighbor Verification
+The following screenshots demonstrate the router interface status, OSPF neighbor relationships, and routing tables.
 
-![R1 OSPF Neighbor](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r1-ospf-neighbor.png)
+### R1 – Head Office Router
 
-### R1 – Routing Table
+**Interface Status**
 
-![R1 Routing Table](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r1-routing-table.png)
+![R1 Interface Status](./r1-interfaces.png)
 
-### R2 – OSPF Neighbor Verification
+**OSPF Neighbor Verification**
 
-![R2 OSPF Neighbor](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r2-ospf-neighbor.png)
+![R1 OSPF Neighbor](./r1-ospf-neighbor.png)
 
-### R2 – Routing Table
+**Routing Table**
 
-![R2 Routing Table](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/r2-routing-table.png)
+![R1 Routing Table](./r1-routing-table.png)
 
-In the routing table:
+### R2 – Branch Office Router
 
-- `C` indicates a directly connected route.
-- `L` indicates a local interface address.
-- `O` indicates a route learned through OSPF.
+**Interface Status**
 
----
+![R2 Interface Status](./r2-interfaces.png)
 
-## 9. Network Testing and Verification
+**OSPF Neighbor Verification**
 
-Connectivity was tested between devices within the same network, across different VLANs, and between the Headquarters and Branch networks.
+![R2 OSPF Neighbor](./r2-ospf-neighbor.png)
 
-### Important Verification Commands
+**Routing Table**
+
+![R2 Routing Table](./r2-routing-table.png)
+
+## 9. Connectivity Testing
+
+Connectivity was tested using the `ping` command from different end devices.
+
+The following tests were performed:
+
+- Communication between devices within the same network.
+- Communication between different HQ VLANs.
+- Communication between the Head Office and Branch Office.
+- Verification of routing between remote networks.
+
+The OSPF neighbor relationship was also checked to confirm that both routers successfully established an adjacency.
+
+### Branch-to-HQ Connectivity Test
+
+![Branch to HQ Ping](./branch-to-hq-ping.png)
+
+### Verification Commands
+
+The following Cisco IOS commands were used during configuration and troubleshooting:
 
 | Command | Purpose |
 |---|---|
-| `show vlan brief` | Verify VLAN configuration |
-| `show interfaces trunk` | Verify trunk configuration |
-| `show ip interface brief` | Check router interface status |
-| `show ip ospf neighbor` | Verify OSPF neighbor adjacency |
-| `show ip route` | Inspect routing tables |
-| `show ip route ospf` | Display OSPF-learned routes |
-| `ping` | Test network connectivity |
-| `tracert` | Examine the path to a destination |
+| `show ip interface brief` | Checks interface status and IP addresses |
+| `show vlan brief` | Displays VLAN information |
+| `show interfaces trunk` | Verifies trunk port configuration |
+| `show ip ospf neighbor` | Checks OSPF neighbor adjacency |
+| `show ip route` | Displays the routing table |
+| `ping` | Tests network connectivity |
+| `traceroute` | Helps identify the path taken by packets |
 
-### Connectivity Tests
+## 10. Project Limitations
 
-| Source Device | Destination | Result |
-|---|---|---|
-| PC-Sales | PC-IT | Successful |
-| PC-Sales | PC-Guest | Successful |
-| PC-B1 | PC-Sales | Successful |
-| PC-B1 | PC-IT | Successful |
-| PC-B1 | PC-Guest | Successful |
+The project demonstrates fundamental enterprise networking concepts, but it has some limitations:
 
-### Branch-to-HQ Connectivity Verification
+- No Access Control Lists (ACLs) have been implemented to restrict communication between VLANs.
+- Guest VLAN traffic is not isolated through firewall or ACL policies.
+- Branch users are currently connected through the default VLAN.
+- IP addresses are manually configured rather than assigned through DHCP.
+- The network does not include redundant routers or switches.
+- The implementation is a simulation in Cisco Packet Tracer, not a production deployment.
 
-The following screenshot demonstrates connectivity testing from the Branch network to the Headquarters network.
+## 11. Possible Future Improvements
 
-![Branch to HQ Ping Tests](https://github.com/MrLowProfile810/multi-site-network-design/raw/refs/heads/main/branch-to-hq-ping.png)
+The network can be extended with additional enterprise networking features:
 
----
-
-## 10. Technical Skills and Concepts Demonstrated
-
-Through this project, I gained practical exposure to:
-
-- IPv4 addressing and VLSM subnetting
-- Network and broadcast address calculation
-- VLAN creation and network segmentation
-- Access ports and trunk ports
-- IEEE 802.1Q VLAN tagging
-- Router-on-a-Stick configuration
-- Inter-VLAN routing
-- WAN addressing and router configuration
-- OSPFv2 single-area dynamic routing
-- OSPF neighbor adjacency
-- Routing table analysis
-- Network connectivity testing and troubleshooting
-- Cisco IOS command-line configuration
-
----
-
-## 11. Project Scope and Limitations
-
-This project is a learning simulation created using Cisco Packet Tracer. It is not intended to represent a production-ready enterprise network.
-
-- No ACLs have been configured to restrict Guest VLAN access to Sales or IT. Inter-VLAN routing is currently permitted.
-- The Branch LAN uses the default VLAN 1.
-- End devices use static IPv4 addresses; DHCP is not configured.
-- No redundant routers, switches, or WAN links are implemented.
-- The network is simulated in Packet Tracer and has not been deployed using physical hardware.
-
-### Possible Future Improvements
-
-- Implement ACLs to restrict Guest VLAN access.
+- Implement ACLs to restrict Guest VLAN access to internal networks.
 - Configure DHCP for automatic IP address assignment.
-- Implement switch port security.
-- Configure SSH-based device administration.
-- Introduce network redundancy and additional security controls.
-
----
+- Create a dedicated VLAN for Branch Office users.
+- Implement port security on access switches.
+- Configure SSH for secure remote device management.
+- Introduce network redundancy and failover mechanisms.
+- Add firewall policies for improved network security.
 
 ## 12. Project Files
 
@@ -290,10 +254,10 @@ multi-site-network-design/
 ├── README.md
 ├── ip-addressing-plan.csv
 │
-├── branch-to-hq-ping.png
 ├── full-topology.png
 ├── vlan-brief.png
 ├── trunk-status.png
+├── branch-to-hq-ping.png
 │
 ├── r1-interfaces.png
 ├── r1-ospf-neighbor.png
@@ -304,8 +268,18 @@ multi-site-network-design/
 └── r2-routing-table.png
 ```
 
-The `.pkt` file can be opened using Cisco Packet Tracer to explore the network topology and device configurations.
+## Conclusion
+
+This project provided practical experience in designing and configuring a multi-site network using Cisco Packet Tracer.
+
+It helped demonstrate how subnetting, VLANs, trunking, inter-VLAN routing, and OSPF work together to connect different departments and office locations.
+
+The project also provided hands-on experience with Cisco IOS commands, IP addressing, routing table analysis, and network troubleshooting.
 
 ---
 
-**Project completed using Cisco Packet Tracer.**
+**Project Type:** Computer Networking / Network Design  
+**Simulation Tool:** Cisco Packet Tracer  
+**Routing Protocol:** OSPFv2  
+**Addressing:** IPv4 with VLSM  
+**Repository:** [GitHub – Multi-Site Network Design](https://github.com/MrLowProfile810/multi-site-network-design)
